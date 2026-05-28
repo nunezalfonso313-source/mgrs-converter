@@ -790,13 +790,16 @@ function convertMGRS() {
     const latAbs = Math.abs(r.lat).toFixed(7);
     const lonAbs = Math.abs(r.lon).toFixed(7);
 
-    const dmsLat = toDMS(Math.abs(r.lat), r.lat >= 0 ? 'N' : 'S');
+        const dmsLat = toDMS(Math.abs(r.lat), r.lat >= 0 ? 'N' : 'S');
     const dmsLon = toDMS(Math.abs(r.lon), r.lon >= 0 ? 'E' : 'W');
+
+    // PARCHE: Calcular letra real
+    const bandaReal = latToBandLetter(r.lat);
 
     showResult('mgrs',
       `${latDir} ${latAbs}°<br>${lonDir} ${lonAbs}°`,
       `DMS: ${dmsLat} · ${dmsLon}<br>` +
-      `UTM: ${r.zone}${r.band} E${r.easting} N${r.northing}`
+      `UTM: ${r.zone}${bandaReal} E${r.easting} N${r.northing}`
     );
 
     // Mapa
